@@ -1,0 +1,341 @@
+*,
+*::after,
+*::before {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-bg: linear-gradient(to top, #010329, #000005);
+    --color-glass: linear-gradient(to left, #142544, #1a9092);
+    --color-water: linear-gradient(to left, #142544, #1b6d6e);
+}
+
+body {
+    /* Styles moved to .flower-wrapper for integration */
+}
+
+.flower-wrapper {
+    background-image: var(--color-bg);
+    min-height: 100vh;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+    color: white;
+    font-family: 'Dancing Script', cursive;
+}
+
+.flowers {
+    position: relative;
+    transform: scale(0.9);
+}
+
+.flower {
+    position: absolute;
+    bottom: 10vmin;
+    transform-origin: bottom center;
+    z-index: 10;
+    --fl-speed: 0.8s;
+}
+
+.flower--1 {
+    animation: moving-flower-1 4s linear infinite;
+}
+
+.flower--2 {
+    left: 50%;
+    transform: rotate(20deg);
+    animation: moving-flower-2 4s linear infinite;
+}
+
+.flower--3 {
+    left: 50%;
+    transform: rotate(-20deg);
+    animation: moving-flower-3 4s linear infinite;
+}
+
+/* STEMS */
+.flower::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2vmin;
+    height: 55vmin;
+    background-image: linear-gradient(to top, #142544, #104d4e);
+    border-radius: 4vmin;
+    z-index: 20;
+}
+
+/* 
+   BLOOMING ROSE HEAD 
+*/
+
+/* Common petal styles - More Realistic */
+.flower__leafs {
+    position: absolute;
+    bottom: 55vmin;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10vmin;
+    height: 12vmin;
+    background-image: radial-gradient(circle at 50% 80%, #ff0a47, #500018);
+    box-shadow: inset 0 0 2vmin rgba(0,0,0,0.5);
+    z-index: 21;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform-origin: bottom center;
+}
+
+/* Petal 1: The Core (Bud) */
+.flower__leafs--1 {
+    width: 6vmin;
+    height: 10vmin;
+    bottom: 54vmin;
+    background-image: radial-gradient(circle at 50% 80%, #ff2a60, #7a0026);
+    border-radius: 50%;
+    z-index: 25;
+    animation: bloom-petal-1 2s ease-out backwards;
+}
+
+/* Petal 2: Left Inner - Blooms Outward */
+.flower__leafs--2 {
+    width: 8vmin;
+    height: 11vmin;
+    bottom: 54vmin;
+    left: 45%;
+    border-radius: 50% 50% 0 60%;
+    background-image: radial-gradient(circle at 100% 50%, #ff3d6f, #690020);
+    z-index: 24;
+    transform-origin: bottom right;
+    animation: bloom-petal-2 2.5s ease-out backwards 0.2s; /* Delayed start */
+    transform: translateX(-50%) rotate(-30deg); /* Final state: Open */
+    box-shadow: -1vmin 0 2vmin rgba(0,0,0,0.3);
+}
+
+/* Petal 3: Right Inner - Blooms Outward */
+.flower__leafs--3 {
+    width: 8vmin;
+    height: 11vmin;
+    bottom: 54vmin;
+    left: 55%;
+    border-radius: 50% 50% 60% 0;
+    background-image: radial-gradient(circle at 0% 50%, #ff3d6f, #690020);
+    z-index: 24;
+    transform-origin: bottom left;
+    animation: bloom-petal-3 2.5s ease-out backwards 0.2s;
+    transform: translateX(-50%) rotate(30deg); /* Final state: Open */
+    box-shadow: 1vmin 0 2vmin rgba(0,0,0,0.3);
+}
+
+/* Petal 4: Outer/Back - Wide Open */
+.flower__leafs--4 {
+    width: 14vmin; /* Wider */
+    height: 12vmin;
+    bottom: 52vmin;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background-image: radial-gradient(circle at 50% 80%, #d90036, #4a0016);
+    z-index: 22;
+    animation: bloom-petal-4 3s ease-out backwards 0.4s;
+    box-shadow: inset 0 0 3vmin rgba(0,0,0,0.5);
+}
+
+/* Thorns/Leaves on Stem */
+.flower__white-circle {
+    position: absolute;
+    left: 50%;
+    bottom: 30vmin;
+    width: 4vmin;
+    height: 2vmin;
+    border-radius: 0 50% 0 50%;
+    background-color: #104d4e;
+    transform: translateX(-150%) rotate(-10deg);
+    z-index: 19;
+    opacity: 1;
+}
+
+.flower__white-circle::after {
+    content: "";
+    position: absolute;
+    left: 300%;
+    top: -5vmin;
+    width: 4vmin;
+    height: 2vmin;
+    border-radius: 50% 0 50% 0;
+    background-color: #104d4e;
+    transform: rotate(20deg);
+}
+
+/* Fireflies */
+.flower__light {
+    position: absolute;
+    bottom: 55vmin;
+    width: 1vmin;
+    height: 1vmin;
+    background-color: rgb(255, 251, 0);
+    border-radius: 50%;
+    filter: blur(0.2vmin);
+    animation: light-ans 4s linear infinite backwards;
+    z-index: 30;
+}
+
+.flower__light:nth-child(odd) { background-color: #23f0ff; }
+.flower__light--1 { left: -2vmin; animation-delay: 1s; }
+.flower__light--2 { left: 3vmin; animation-delay: 0.5s; }
+.flower__light--3 { left: -6vmin; animation-delay: 0.3s; }
+.flower__light--4 { left: 6vmin; animation-delay: 0.9s; }
+.flower__light--5 { left: -1vmin; animation-delay: 1.5s; }
+.flower__light--6 { left: -4vmin; animation-delay: 3s; }
+.flower__light--7 { left: 3vmin; animation-delay: 2s; }
+.flower__light--8 { left: -6vmin; animation-delay: 3.5s; }
+
+/* Message - STRICTLY ABOVE FLOWERS */
+.message {
+    position: absolute;
+    top: 5vh; /* Fixed at top */
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 1000;
+    padding-top: 2rem;
+}
+
+.message p {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 10px #ff0a47, 0 0 20px #ff0a47;
+    animation: fade-in 3s ease forwards;
+    opacity: 0;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.message .sub-message {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    animation-delay: 1.5s;
+    color: #ffcad4; /* Softer pink for sub-message */
+}
+
+/* 
+   ANIMATIONS 
+*/
+
+@keyframes fade-in {
+    to { opacity: 1; }
+}
+
+/* Swaying effects with breathing - More Pronounced */
+@keyframes moving-flower-1 {
+    0%, 100% { transform: rotate(2deg) scale(1); }
+    50% { transform: rotate(-2deg) scale(1.05); }
+}
+@keyframes moving-flower-2 {
+    0%, 100% { transform: rotate(18deg) scale(1); }
+    50% { transform: rotate(22deg) scale(1.05); }
+}
+@keyframes moving-flower-3 {
+    0%, 100% { transform: rotate(-18deg) scale(1); }
+    50% { transform: rotate(-22deg) scale(1.05); }
+}
+
+/* Stars */
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5; 
+}
+
+.star {
+    position: absolute;
+    background-color: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--duration, 2s) infinite ease-in-out alternate;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 1), 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.3; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.5); }
+}
+
+/* New Petals for Realism */
+.flower__leafs--5 {
+    width: 10vmin;
+    height: 11vmin;
+    bottom: 53vmin;
+    left: 40%;
+    border-radius: 50% 50% 50% 50%;
+    background-image: radial-gradient(circle at 100% 50%, #ff0a47, #500018);
+    z-index: 23;
+    transform-origin: bottom right;
+    animation: bloom-petal-5 3s ease-out backwards 0.3s;
+    transform: translateX(-50%) rotate(-45deg);
+    box-shadow: inset 1vmin 0 2vmin rgba(0,0,0,0.4);
+}
+
+.flower__leafs--6 {
+    width: 10vmin;
+    height: 11vmin;
+    bottom: 53vmin;
+    left: 60%;
+    border-radius: 50% 50% 50% 50%;
+    background-image: radial-gradient(circle at 0% 50%, #ff0a47, #500018);
+    z-index: 23;
+    transform-origin: bottom left;
+    animation: bloom-petal-6 3s ease-out backwards 0.3s;
+    transform: translateX(-50%) rotate(45deg);
+    box-shadow: inset -1vmin 0 2vmin rgba(0,0,0,0.4);
+}
+
+@keyframes bloom-petal-5 {
+    0% { transform: translateX(-50%) rotate(0deg) scale(0.5); opacity: 0; }
+    100% { transform: translateX(-50%) rotate(-45deg) scale(1); opacity: 1; }
+}
+
+@keyframes bloom-petal-6 {
+    0% { transform: translateX(-50%) rotate(0deg) scale(0.5); opacity: 0; }
+    100% { transform: translateX(-50%) rotate(45deg) scale(1); opacity: 1; }
+}
+
+/* BLOOMING ANIMATIONS - Unfurling from center */
+@keyframes bloom-petal-1 {
+    0% { transform: translateX(-50%) scale(0); opacity: 0; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+@keyframes bloom-petal-2 {
+    0% { transform: translateX(-50%) rotate(0deg) scale(0.5); opacity: 0; }
+    50% { transform: translateX(-50%) rotate(-10deg) scale(0.8); }
+    100% { transform: translateX(-50%) rotate(-30deg) scale(1); opacity: 1; }
+}
+
+@keyframes bloom-petal-3 {
+    0% { transform: translateX(-50%) rotate(0deg) scale(0.5); opacity: 0; }
+    50% { transform: translateX(-50%) rotate(10deg) scale(0.8); }
+    100% { transform: translateX(-50%) rotate(30deg) scale(1); opacity: 1; }
+}
+
+@keyframes bloom-petal-4 {
+    0% { transform: translateX(-50%) scale(0.5); opacity: 0; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+@keyframes light-ans {
+    0% { opacity: 0; transform: translateY(0vmin); }
+    25% { opacity: 1; transform: translateY(-5vmin) translateX(-2vmin); }
+    50% { opacity: 1; transform: translateY(-15vmin) translateX(2vmin); filter: blur(0.2vmin); }
+    75% { opacity: 0; transform: translateY(-20vmin) translateX(-2vmin); filter: blur(0.2vmin); }
+    100% { opacity: 0; transform: translateY(-22vmin); }
+}

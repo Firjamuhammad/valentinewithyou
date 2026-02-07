@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta Untukmu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="simple_style.css">
+    <link rel="stylesheet" href="flower_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Envelope Overlay -->
+    <div id="envelope-overlay">
+        <div class="envelope-wrapper" onclick="openEnvelope()">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="letter">
+                    <p>Hai Kamu...<br>💌</p>
+                </div>
+            </div>
+            <div class="heart-seal">
+                <i class="fas fa-heart"></i>
+            </div>
+            <p class="instruction">Klik surat untuk membuka</p>
+        </div>
+    </div>
+
+    <!-- Music Audio -->
+    <audio id="bgMusic" loop>
+        <source src="Valentine.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Control Button -->
+    <div class="music-control" onclick="toggleMusic()">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Happy Valentine's Day</h1>
+            <div class="divider">❦</div>
+        </header>
+
+        <section id="love-letter">
+            <div class="paper">
+                <p class="greeting">Dearest,</p>
+                <p class="body-text">
+                    Di hari yang penuh kasih sayang ini, aku cuma mau bilang...<br><br>
+                    Terima kasih 10 tahun sudah menjadi bagian dari cerita hidupku. Setiap tawa, setiap cerita, dan setiap momen bersamamu adalah harta yang paling berharga.<br><br>
+                    Kamu lebih dari sekadar spesial, kamu adalah alasan di balik senyumku. Semoga hari ini seindah senyummu!
+                </p>
+                <p class="closing">With all my love,<br><span>[Firja muhammad]</span></p>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Our Sweet Memories</h2>
+            <div class="polaroid-grid">
+                <!-- Placeholder images -->
+                <div class="polaroid">
+                    <img src="1.JPG" alt="Memory 1">
+                </div>
+                <div class="polaroid">
+                    <img src="2.JPG" alt="Memory 2">
+                </div>
+                <div class="polaroid">
+                    <img src="3.JPG" alt="Memory 3">
+                </div>
+                <div class="polaroid">
+                    <img src="4.JPG" alt="Memory 4">
+                </div>
+                <div class="polaroid">
+                    <img src="5.JPG" alt="Memory 5">
+                </div>
+                <div class="polaroid">
+                    <img src="6.JPG" alt="Memory 6">
+                </div>
+            </div>
+        </section>
+
+        <div class="next-button-container">
+            <a href="#" class="next-btn" onclick="showFlowers(event)">Next Surprise <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <footer>
+            <p>Forever & Always ❤️ | 2026</p>
+        </footer>
+    </div>
+
+    <!-- Flower Page Content (Hidden Initially) -->
+    <div class="flower-wrapper" style="display: none;">
+        <div class="night"></div>
+        <div class="flowers">
+            <div class="flower flower--1">
+                <div class="flower__leafs flower__leafs--1"></div>
+                <div class="flower__leafs flower__leafs--2"></div>
+                <div class="flower__leafs flower__leafs--3"></div>
+                <div class="flower__leafs flower__leafs--4"></div>
+                <div class="flower__white-circle"></div>
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower flower--2">
+                <div class="flower__leafs flower__leafs--1"></div>
+                <div class="flower__leafs flower__leafs--2"></div>
+                <div class="flower__leafs flower__leafs--3"></div>
+                <div class="flower__leafs flower__leafs--4"></div>
+                <div class="flower__white-circle"></div>
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower flower--3">
+                <div class="flower__leafs flower__leafs--1"></div>
+                <div class="flower__leafs flower__leafs--2"></div>
+                <div class="flower__leafs flower__leafs--3"></div>
+                <div class="flower__leafs flower__leafs--4"></div>
+                <div class="flower__white-circle"></div>
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+        </div>
+        
+        <div class="message">
+            <p>Untuk wanita terindah...</p>
+            <p class="sub-message">Terima kasih telah membuat duniaku lebih berwarna 🌹</p>
+        </div>
+    </div>
+
+    <script>
+        function showFlowers(event) {
+            if (event) event.preventDefault();
+            // Hide the main container
+            document.querySelector('.container').style.display = 'none';
+            // Hide envelope overlay if present
+            const envelope = document.getElementById('envelope-overlay');
+            if (envelope) envelope.style.display = 'none';
+            
+            // Show flower wrapper
+            const flowerWrapper = document.querySelector('.flower-wrapper');
+            flowerWrapper.style.display = 'flex';
+        }
+    </script>
+
+    <script src="simple_script.js"></script>
+</body>
+</html>

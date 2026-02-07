@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Flower For You 🌹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="flower_style.css?v=2">
+</head>
+<body>
+    <div class="flower-wrapper">
+        <div class="night"></div>
+        <div class="stars"></div> <!-- Container for stars -->
+        <div class="flowers">
+            <div class="flower flower--1">
+                <div class="flower__leafs flower__leafs--1"></div>
+                <div class="flower__leafs flower__leafs--2"></div>
+                <div class="flower__leafs flower__leafs--3"></div>
+                <div class="flower__leafs flower__leafs--4"></div>
+                <div class="flower__leafs flower__leafs--5"></div>
+                <div class="flower__leafs flower__leafs--6"></div>
+                <div class="flower__white-circle"></div>
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower flower--2">
+                <div class="flower__leafs flower__leafs--1"></div>
+                <div class="flower__leafs flower__leafs--2"></div>
+                <div class="flower__leafs flower__leafs--3"></div>
+                <div class="flower__leafs flower__leafs--4"></div>
+                <div class="flower__leafs flower__leafs--5"></div>
+                <div class="flower__leafs flower__leafs--6"></div>
+                <div class="flower__white-circle"></div>
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower flower--3">
+                <div class="flower__leafs flower__leafs--1"></div>
+                <div class="flower__leafs flower__leafs--2"></div>
+                <div class="flower__leafs flower__leafs--3"></div>
+                <div class="flower__leafs flower__leafs--4"></div>
+                <div class="flower__leafs flower__leafs--5"></div>
+                <div class="flower__leafs flower__leafs--6"></div>
+                <div class="flower__white-circle"></div>
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+        </div>
+        
+        <div class="message">
+            <p>Untuk wanita terindah...</p>
+            <p class="sub-message">Terima kasih telah membuat duniaku lebih berwarna 🌹</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const starsContainer = document.querySelector(".stars");
+            const starCount = 200; // Even more stars
+
+            // Create stars immediately
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement("div");
+                star.classList.add("star");
+                
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                // Bigger stars for visibility
+                const size = Math.random() * 3 + 2; 
+                const duration = Math.random() * 2 + 1; 
+                const delay = Math.random() * 5;
+
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.setProperty('--duration', `${duration}s`);
+                star.style.animationDelay = `${delay}s`;
+
+                starsContainer.appendChild(star);
+            }
+        });
+    </script>
+</body>
+</html>
